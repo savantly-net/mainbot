@@ -3,6 +3,7 @@ package net.savantly.mainbot.dom.chatmessage;
 import java.util.HashMap;
 import java.util.Map;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Transient;
@@ -22,6 +23,10 @@ public class ResponseMessageDocRef {
     private String namespace;
     private String url;
     private double score;
+    private String title;
+
+    @Column(length = 512)
+    private String snippet;
 
     @Transient
     public Map<String, String> metadata = new HashMap<>();
@@ -36,6 +41,8 @@ public class ResponseMessageDocRef {
             .setNamespace(this.getNamespace())
             .setUrl(this.getUrl())
             .setScore(this.getScore())
+            .setTitle(this.getTitle())
+            .setSnippet(this.getSnippet())
             .setMetadata(this.getMetadata());
     }
 }

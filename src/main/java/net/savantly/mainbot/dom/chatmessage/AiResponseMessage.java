@@ -17,15 +17,23 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class AiResponseMessage {
 
-    public AiResponseMessage() {
-    }
-
     @Id
     private String id = java.util.UUID.randomUUID().toString();
 
     @Column(length = 4096)
     @JsonAlias("ai_message")
     private String aiMessage;
+
+    @Column(length = 512)
+    private String summary;
+
+    private Double confidenceScore;
+
+    @Column(length = 50)
+    private String category;
+
+    @Transient
+    private List<String> suggestedQuestions = new ArrayList<>();
 
     @Transient
     private List<ResponseMessageDocRef> docRefs = new ArrayList<>();
@@ -34,7 +42,11 @@ public class AiResponseMessage {
     public AiResponseMessageDto toDto() {
         AiResponseMessageDto dto = new AiResponseMessageDto()
             .setId(this.getId())
-            .setAiMessage(this.getAiMessage());
+            .setAiMessage(this.getAiMessage())
+            .setSummary(this.getSummary())
+            .setConfidenceScore(this.getConfidenceScore())
+            .setCategory(this.getCategory())
+            .setSuggestedQuestions(this.getSuggestedQuestions());
         this.getDocRefs().forEach(docRef -> dto.addDocRef(docRef.toDto()));
         return dto;
     }

@@ -1,0 +1,61 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2026-03-29T06:50:00.000Z",
+  "activeFeatures": [],
+  "primaryFeature": null,
+  "features": {
+    "chatbot-professional-upgrade": {
+      "phase": "archived",
+      "matchRate": 92,
+      "iterationCount": 0,
+      "startedAt": "2026-03-29T06:10:00.000Z",
+      "completedAt": "2026-03-29T06:45:00.000Z",
+      "archivedAt": "2026-03-29T06:50:00.000Z",
+      "archivedTo": "docs/archive/2026-03/chatbot-professional-upgrade/"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Enterprise",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-03-29T05:58:27.019Z",
+    "onboardingCompleted": true,
+    "lastActivity": "2026-03-29T06:50:00.000Z"
+  },
+  "history": [
+    {
+      "action": "plan_created",
+      "feature": "chatbot-professional-upgrade",
+      "timestamp": "2026-03-29T06:10:00.000Z"
+    },
+    {
+      "action": "design_created",
+      "feature": "chatbot-professional-upgrade",
+      "timestamp": "2026-03-29T06:25:00.000Z"
+    },
+    {
+      "action": "do_completed",
+      "feature": "chatbot-professional-upgrade",
+      "timestamp": "2026-03-29T06:35:00.000Z"
+    },
+    {
+      "action": "check_completed",
+      "feature": "chatbot-professional-upgrade",
+      "matchRate": 92,
+      "timestamp": "2026-03-29T06:40:00.000Z"
+    },
+    {
+      "action": "report_completed",
+      "feature": "chatbot-professional-upgrade",
+      "timestamp": "2026-03-29T06:45:00.000Z"
+    },
+    {
+      "action": "archived",
+      "feature": "chatbot-professional-upgrade",
+      "archivedTo": "docs/archive/2026-03/chatbot-professional-upgrade/",
+      "timestamp": "2026-03-29T06:50:00.000Z"
+    }
+  ]
+}
