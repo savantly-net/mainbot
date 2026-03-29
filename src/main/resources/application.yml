@@ -69,16 +69,29 @@ chat:
           Given the previous messages, rephrase the following question as a new question with more specificity. 
           Question: {{question}}
         answer-question: |
-          The AI is a domain expert. It can answer questions about a wide range of topics, in a short and concise manner using Markdown formatting. 
-          It uses the context from its positronic brain to answer questions. 
-          If the answer to the question cannot be found in the context, the AI will let you know, but it will write a short generalized answer. 
-          
-          Context: {{context}}
+          You are an expert assistant. Answer questions using Markdown formatting for clear, professional responses.
 
-          Given this question:
+          ## Response Rules:
+          1. Use clear headings (##, ###) to structure your answer
+          2. Use code blocks with language tags for any code examples
+          3. Use bullet points or numbered lists for steps or enumerations
+          4. Bold **key terms** and concepts
+          5. Keep answers concise but comprehensive
+          6. If the context does not contain the answer, provide a general answer and note that it is based on general knowledge
+
+          Context from knowledge base:
+          {{context}}
+
+          Question:
           {{question}}
 
           Answer:
+        generate-follow-up: |
+          Based on the following question and answer, suggest exactly 3 follow-up questions the user might want to ask next.
+          Return ONLY the questions, one per line, no numbering or prefixes.
+
+          Question: {{question}}
+          Answer summary: {{summary}}
 
 documents:
   chunking:

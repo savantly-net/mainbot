@@ -33,6 +33,16 @@ public class ChatSessionConfigurationProperties {
          * {{question}}
          * {{context}}
          */
-        private String answerQuestion = "";        
+        private String answerQuestion = "";
+
+        /**
+         * The prompt to generate follow-up question suggestions.
+         * The question variable contains the user's question.
+         * The summary variable contains the AI answer summary.
+         *
+         * {{question}}
+         * {{summary}}
+         */
+        private String generateFollowUp = "";
     }
 }

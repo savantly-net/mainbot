@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.savantly.mainbot.dom.chatmessage.AiResponseMessage;
 import net.savantly.mainbot.dom.chatmessage.ChatResponseDto;
+import net.savantly.mainbot.dom.chatmessage.ResponseMetadata;
 import net.savantly.mainbot.dom.userchatsession.UserChatSession;
 import net.savantly.mainbot.dom.userchatsessionmemory.UserChatSessionMemories;
 import net.savantly.mainbot.dom.userchatsessionmemory.UserChatSessionMemory;
@@ -37,6 +38,7 @@ public class ChatSession {
     @Transactional(value = Transactional.TxType.REQUIRES_NEW)
     public ChatResponseDto sendMessage(UserChatSession playerSession, String userInput) {
         final String requestId = UUID.randomUUID().toString();
+        final long startTime = System.currentTimeMillis();
 
         final AiResponseMessage aiMessage = chatMessageSender.sendMessage(requestId, playerSession, userInput);
 
@@ -46,11 +48,22 @@ public class ChatSession {
 
         playerSession.addMemory(playerSessionMemory);
 
+        long responseTimeMs = System.currentTimeMillis() - startTime;
+
+        var metadata = new ResponseMetadata()
+                .setResponseTimeMs(responseTimeMs)
+                .setSourceCount(aiMessage.getDocRefs().size());
+
         return new ChatResponseDto()
                 .setCreated(playerSessionMemory.getCreated())
                 .setUserMessage(userInput)
                 .setDocRefs(aiMessage.getDocRefs().stream().map(d -> d.toDto()).toList())
-                .setAiMessage(aiMessage.getAiMessage());
+                .setAiMessage(aiMessage.getAiMessage())
+                .setSummary(aiMessage.getSummary())
+                .setConfidenceScore(aiMessage.getConfidenceScore())
+                .setCategory(aiMessage.getCategory())
+                .setSuggestedQuestions(aiMessage.getSuggestedQuestions())
+                .setMetadata(metadata);
     }
 
 }

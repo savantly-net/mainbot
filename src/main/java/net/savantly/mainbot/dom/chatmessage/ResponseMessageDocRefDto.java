@@ -17,5 +17,7 @@ public class ResponseMessageDocRefDto {
     private String namespace;
     private String url;
     private double score;
+    private String title;
+    private String snippet;
     public Map<String, String> metadata = new HashMap<>();
 }
